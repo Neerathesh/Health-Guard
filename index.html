@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthGuard</title>
+<link rel="stylesheet" href="/style.css"></head><body>
+<nav><b>HealthGuard</b><a href="#live">Live</a><a href="#ml">Model</a>
+<a href="#how">How it works</a><a href="#ask">AI agent</a><a href="#sos">Emergency</a>
+<a href="#" onclick="document.body.classList.toggle('dark');return false">Light or dark</a></nav>
+
+<section><h1>Your watch collects numbers. HealthGuard watches them.</h1>
+<p>A health companion that learns your usual pattern and checks on you when something looks wrong.
+It is a guidance tool, not a doctor. This demo uses simulated readings.</p></section>
+
+<section id="live"><h2>Live readings</h2>
+<div><button onclick="s='rest'">Resting</button><button onclick="s='walk'">Walking</button>
+<button onclick="s='lowoxygen';armed=true">Low oxygen</button>
+<button onclick="s='racing';armed=true">Racing heart</button></div>
+<p id="banner" role="status">Starting monitoring</p>
+<button class="sos" onclick="sendPanel(['I pressed the SOS button'])">SOS: alert my contacts</button>
+<div class="grid" id="cards">
+<div class="card">Heart rate (bpm)<div class="num" id="hr">-</div></div>
+<div class="card">Oxygen (%)<div class="num" id="ox">-</div></div>
+<div class="card">Steps<div class="num" id="st">-</div></div>
+<div class="card">Status<div class="num" id="lv">-</div></div></div>
+<p id="stats"></p><svg viewBox="0 0 600 180"><path d="M0 50H600M0 102H600M0 154H600" stroke="#8884"/><text x="4" y="46" fill="currentColor" font-size="11">140 bpm</text><text x="4" y="98" fill="currentColor" font-size="11">100 bpm</text><text x="4" y="150" fill="currentColor" font-size="11">60 bpm</text><polyline id="trace" fill="none" stroke="#e4573d" stroke-width="3"/></svg>
+<p id="why" aria-live="polite"></p>
+<h3>Alert history</h3><table><thead><tr><th>Time</th><th>Event</th></tr></thead><tbody id="log"></tbody></table></section>
+
+<section id="ml"><h2>What the model learned</h2>
+<p>Isolation Forest, heart rate against steps. Red dots are readings it finds unusual.</p>
+<svg id="plot" viewBox="0 0 600 300"></svg><div id="insights"></div></section>
+
+<section id="how"><h2>How it works</h2><div class="grid">
+<div class="card">1. Readings arrive (simulated for now)</div>
+<div class="card">2. Safety rules catch worrying values</div>
+<div class="card">3. Machine learning flags unusual patterns</div>
+<div class="card">4. The app asks "Are you okay?"</div></div></section>
+
+<section id="ask"><h2>AI health agent</h2>
+<p>Ask anything. AI answers can be wrong, and it does not diagnose. Do not type private details.</p>
+<div id="chat" aria-live="polite"><p>Hi, what is troubling you?</p></div>
+<form onsubmit="ask();return false"><input id="q" aria-label="Your message" placeholder="I have a fever" autocomplete="off">
+<button>Send</button></form></section>
+
+<section id="sos"><h2>Emergency contacts</h2><div class="grid">
+<a class="card call" href="tel:112">All emergencies<div class="num">112</div></a>
+<a class="card call" href="tel:108">Ambulance<div class="num">108</div></a>
+<a class="card call" href="tel:102">Ambulance (102)<div class="num">102</div></a>
+<a class="card call" href="tel:14416">Mental health, Tele-MANAS<div class="num">14416</div></a></div>
+<h3>My contacts</h3>
+<form onsubmit="addContact();return false"><input id="cn" placeholder="Name" aria-label="Name" required>
+<input id="cp" type="tel" placeholder="Phone number" aria-label="Phone number" required><button>Add contact</button></form>
+<div class="grid" id="mine"></div></section>
+
+<dialog id="send"><h2>Alert your contacts</h2>
+<p>Nothing is sent until you tap a button and press Send in WhatsApp or SMS.</p>
+<div id="links"></div><a class="btn" href="tel:112">Call 112</a><br>
+<button onclick="$('send').close()">Close</button></dialog>
+
+<dialog id="dlg"><h2>Are you okay?</h2><p id="msg"></p>
+<button onclick="done('Good to know.')">I'm okay</button>
+<button onclick="needHelp()">I need help</button></dialog>
+
+<script src="/script.js"></script></body></html>
